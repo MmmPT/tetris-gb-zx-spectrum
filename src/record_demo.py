@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,wave,json
 import numpy as np
-from emulator import setup,run
+from emulator import setup_ready as setup,run
 from demo_player import DemoPlayer,S
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist';SECONDS=40
 s,t=setup(str(OUT/'Tetris_GB.z80'))

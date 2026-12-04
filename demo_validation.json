@@ -1,0 +1,31 @@
+{
+  "seconds": 40,
+  "machine": "128K",
+  "mode_at_end": 1,
+  "pieces": 25,
+  "lines": 8,
+  "level": 0,
+  "ay_register_writes": 23548,
+  "registers_written": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "audio_rms": 0.10655369262803235,
+  "max_music_onset_jitter_frames": 0.0014948947932538204,
+  "music_off_interval_seconds": [
+    24,
+    30
+  ],
+  "first_clear_second": 7.86,
+  "controls": "Kempston port 1F; M via keyboard",
+  "noise_mixer_writes": 588
+}

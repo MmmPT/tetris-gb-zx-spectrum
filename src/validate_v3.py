@@ -1,7 +1,7 @@
 """Exercise native AY effects, menus, result tables, records, endings and attract mode."""
 from pathlib import Path
 import sys,json
-from emulator import setup,run,MemoryView,screen
+from emulator import setup_ready as setup,run,MemoryView,screen
 from skoolkit.simutils import PC,SP,A
 ROOT=Path(__file__).resolve().parents[1];S=json.loads((ROOT/'symbols.json').read_text());results={}
 def fresh():

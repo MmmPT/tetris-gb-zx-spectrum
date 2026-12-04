@@ -1,0 +1,31 @@
+{
+  "looks": [
+    "CLASSIC COLOUR",
+    "GREEN",
+    "POCKET",
+    "YELLOW",
+    "CYAN",
+    "MAGENTA",
+    "BRIGHT WHITE",
+    "RED",
+    "MANIC MINER",
+    "JET SET WILLY",
+    "SABRE WULF"
+  ],
+  "source_commit": "82070d080f3194a57d886c06066bf20dfc0ef35f",
+  "originals": [
+    "Manic Miner / Bug-Byte",
+    "Jet Set Willy / Software Projects",
+    "Sabre Wulf / Ultimate Play The Game"
+  ],
+  "references": {
+    "Manic Miner": "https://skoolkit.ca/disassemblies/manic_miner/asm/45056.html",
+    "Willy MM": "https://skoolkit.ca/disassemblies/manic_miner/asm/33280.html",
+    "Jet Set Willy": "https://skoolkit.ca/disassemblies/jet_set_willy/hex/asm/E100.html",
+    "Willy JSW": "https://skoolkit.ca/disassemblies/jet_set_willy/hex/asm/9D00.html",
+    "Sabre Wulf": "https://skoolkit.arcadegeek.co.uk/ultimate/sabrewulf/graphics/backgrounds.html",
+    "Sabreman": "https://skoolkit.arcadegeek.co.uk/ultimate/sabrewulf/asm/C40C.html",
+    "Wulf": "https://skoolkit.arcadegeek.co.uk/ultimate/sabrewulf/asm/CF06.html"
+  },
+  "loading_sha256": "a7f8d14c2b7516c79c68ea6222cf73e39d413e74dc7af82d3aec06a91ceedef4"
+}

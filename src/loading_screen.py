@@ -4,6 +4,20 @@ from PIL import Image
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 def build():
+ custom=ROOT/'assets/loading_custom.scr'
+ if custom.exists():
+  data=custom.read_bytes()
+  if len(data)!=6912:raise ValueError('Custom SCR must be exactly 6912 bytes')
+  (ROOT/'assets/loading.scr').write_bytes(data)
+  preview=Image.new('RGB',(256,192));p=preview.load()
+  for y in range(192):
+   off=((y&192)<<5)+((y&7)<<8)+((y&56)<<2)
+   for x in range(256):
+    attr=data[6144+y//8*32+x//8];c=attr&7 if data[off+x//8]&(128>>(x%8)) else (attr>>3)&7;v=255 if attr&64 else 205
+    p[x,y]=(v if c&2 else 0,v if c&4 else 0,v if c&1 else 0)
+  preview.resize((768,576),Image.Resampling.NEAREST).save(ROOT/'assets/loading_preview.png')
+  print('Custom native SCR loading screen: preserved byte for byte')
+  return
  im=Image.open(ROOT/'assets/loading_reference.png').convert('RGB').resize((256,192),Image.Resampling.LANCZOS)
  rgb=np.asarray(im,dtype=np.float32).reshape(24,8,32,8,3).transpose(0,2,1,3,4).reshape(768,64,3)
  candidates=[];palettes=[]

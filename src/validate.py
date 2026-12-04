@@ -1,7 +1,7 @@
 """Execute native Z80 rules against collision, scoring and compaction fixtures."""
 from pathlib import Path
 import sys,json,random
-ROOT=Path(__file__).resolve().parents[1];from emulator import setup,run,MemoryView,screen
+ROOT=Path(__file__).resolve().parents[1];from emulator import setup_ready as setup,run,MemoryView,screen
 from skoolkit.simutils import PC,SP,F
 S=json.loads((ROOT/'symbols.json').read_text());forms=json.loads((ROOT/'assets/shapes.json').read_text())
 s,t=setup(str(ROOT/'dist/Tetris_GB.z80'));run(s,t,60);run(s,t,3,['EN']);run(s,t,20)

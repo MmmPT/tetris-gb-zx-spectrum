@@ -33,3 +33,12 @@ class MemoryView:
   if isinstance(k,slice):
    for i,a in zip(range(*k.indices(65536)),v):self.m[i]=a
   else:self.m[k]=v
+
+
+def setup_ready(path):
+ """Test helper: acknowledge the loading screen, then return at the menu."""
+ sim,tr=setup(path)
+ run(sim,tr,8)
+ run(sim,tr,3,['SP'])
+ run(sim,tr,15)
+ return sim,tr

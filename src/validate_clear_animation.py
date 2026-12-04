@@ -1,7 +1,7 @@
 """Verify attribute-only flashing and real 128K shadow-screen presentation."""
 from pathlib import Path
 import json
-from emulator import setup,run,MemoryView
+from emulator import setup_ready as setup,run,MemoryView
 from skoolkit.simutils import PC,SP
 ROOT=Path(__file__).resolve().parents[1];S=json.loads((ROOT/'symbols.json').read_text())
 s,t=setup(str(ROOT/'dist/Tetris_GB.z80'));run(s,t,100);run(s,t,4,['EN']);run(s,t,30);m=MemoryView(s.memory)

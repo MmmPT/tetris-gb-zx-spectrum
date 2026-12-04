@@ -123,3 +123,7 @@ for n in grav:
 colour_block=np.unpackbits(np.array([255,129,129,129,129,129,129,255],dtype=np.uint8)).reshape(8,8)
 for ident in [0x80,0x81,0x82,0x83,0x84,0x85,0x86,0x87,0x88,0x89,0x8a,0x8b,0x8f]:tiles[ident]=colour_block
 (OUT/'tiles.bin').write_bytes(np.packbits(tiles,axis=2).tobytes())
+
+# Reviewed settings/HUD overlays are authoritative native Spectrum assets.
+from custom_assets import build as build_custom
+build_custom()

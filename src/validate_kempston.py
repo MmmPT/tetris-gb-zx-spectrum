@@ -1,7 +1,7 @@
 """Drive the actual Z80 IN 1F path, independently of keyboard emulation."""
 from pathlib import Path
 import json
-from emulator import setup,run,screen
+from emulator import setup_ready as setup,run,screen
 ROOT=Path(__file__).resolve().parents[1];S=json.loads((ROOT/'symbols.json').read_text());results={}
 s,t=setup(str(ROOT/'dist/Tetris_GB.z80'));joy=[0];original=t.read_port
 

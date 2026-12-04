@@ -1,0 +1,101 @@
+{
+  "native_input_redefinition": true,
+  "duplicate_rejected": true,
+  "cancel_is_atomic": true,
+  "settings_persist_between_games": true,
+  "appearances_and_modes": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ]
+  ],
+  "preview_frame_unchanged_all_154_combinations": true,
+  "all_preview_changes_confined_to_interior": true,
+  "hide_restores_pixels_and_attributes_all_looks": true,
+  "line_clearing_all_looks_and_modes": true,
+  "loading_sha256": "a7f8d14c2b7516c79c68ea6222cf73e39d413e74dc7af82d3aec06a91ceedef4"
+}

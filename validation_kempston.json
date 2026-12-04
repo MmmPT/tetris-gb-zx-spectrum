@@ -1,0 +1,7 @@
+{
+  "fire_starts_game": true,
+  "directions_fire_diagonals_and_invalid_port_values": true,
+  "one_rotation_per_fire_press": true,
+  "qaop_works_without_kempston": true,
+  "menu_k_toggle": true
+}

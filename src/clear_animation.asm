@@ -6,6 +6,9 @@ flash_completed_rows:
  PUSH DE
  PUSH HL
  PUSH IX
+ XOR A
+ CALL @look_flash_attribute
+ LD ($7117),A
  LD IX,$7300
  XOR A
  LD ($73F2),A
@@ -50,6 +53,12 @@ flash_next_cell:
 flash_plain:
  LD A,56
 flash_store:
+ LD B,A
+ LD A,($7117)
+ OR A
+ JR NZ,@flash_look_ready
+ LD A,B
+flash_look_ready:
  LD (DE),A
  INC DE
  INC IX

@@ -30,6 +30,10 @@ count_clear:
  INC (HL)
  RET
 menu_extra:
+ CALL @settings_menu
+ LD A,(@mode)
+ OR A
+ RET NZ
  CALL @menu_kempston
  LD A,$FB
  IN A,($FE)
@@ -90,20 +94,20 @@ menu_check_records:
  OR A
  JP Z,@show_records
 menu_extra_draw:
- LD B,18
- LD C,24
+ LD B,8
+ LD C,10
  LD A,(@music_choice)
  ADD A,10
  CALL @draw_tile
- LD B,17
- LD C,24
+ LD HL,@setting_off
  LD A,(@heart)
  OR A
- LD A,47
  JR Z,@menu_heart_draw
- LD A,17
+ LD HL,@setting_on
 menu_heart_draw:
- CALL @draw_tile
+ LD B,9
+ LD C,10
+ CALL @print_text
  LD A,(@keys)
  OR A
  JR Z,@menu_idle_tick
@@ -869,8 +873,21 @@ check_soft_reset:
  LD A,$F7
  IN A,($FE)
  BIT 0,A
+ JR Z,@soft_reset_menu
+ LD A,(@mode)
+ CP 1
+ JR Z,@soft_reset_check_y
+ CP 2
  RET NZ
+soft_reset_check_y:
+ LD A,$DF
+ IN A,($FE)
+ BIT 4,A
+ RET NZ
+soft_reset_menu:
  XOR A
+ LD (@keys),A
+ LD (@edge),A
  LD (@demo),A
  LD (@sfx_active),A
  LD (@sfx_priority),A

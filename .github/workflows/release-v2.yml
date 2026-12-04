@@ -1,0 +1,67 @@
+name: Validate and publish Tetris GB Version 2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v2.yml'
+      - 'VERSION'
+      - 'src/**'
+      - 'assets/**'
+      - 'dist/**'
+      - 'RELEASE_NOTES_v2.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-v2
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Rebuild and verify the checked-in native binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum dist/Tetris_GB.bin > /tmp/tetris-binary.sha256
+          python src/assets.py
+          python src/build.py
+          sha256sum --check /tmp/tetris-binary.sha256
+      - name: Validate game, settings, rendering, loading and shortcuts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in validate.py validate_v3.py validate_kempston.py validate_colours.py validate_preview.py validate_loading.py validate_clear_animation.py validate_settings.py validate_shortcuts.py; do
+            python "src/$test"
+          done
+      - name: Publish Version 2 while preserving Version 1 assets and counters
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v2.0.0"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "Tetris GB — Version 2" --notes-file RELEASE_NOTES_v2.md --latest
+          fi
+          mkdir -p release-v2
+          cp dist/Tetris_GB.tap release-v2/Tetris_GB_v2.tap
+          cp dist/Tetris_GB.z80 release-v2/Tetris_GB_v2.z80
+          cp RELEASE_NOTES_v2.md release-v2/README.md
+          (cd release-v2 && zip Tetris_GB_v2.zip Tetris_GB_v2.tap Tetris_GB_v2.z80 README.md)
+          for file in release-v2/Tetris_GB_v2.tap release-v2/Tetris_GB_v2.z80 release-v2/Tetris_GB_v2.zip; do
+            name="$(basename "$file")"
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+              echo "Keeping existing asset and counter: $name"
+            else
+              gh release upload "$tag" "$file"
+            fi
+          done
+          gh release edit downloads-2026-10-31 --title "Tetris GB — Version 1" --latest=false

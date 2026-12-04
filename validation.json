@@ -1,0 +1,31 @@
+{
+  "collision_cases": 600,
+  "line_clears": [
+    {
+      "rows": 1,
+      "score": 40,
+      "compaction": true
+    },
+    {
+      "rows": 2,
+      "score": 100,
+      "compaction": true
+    },
+    {
+      "rows": 3,
+      "score": 300,
+      "compaction": true
+    },
+    {
+      "rows": 4,
+      "score": 1200,
+      "compaction": true
+    }
+  ],
+  "level_progression": true,
+  "b_type_completion": true,
+  "pause_resume": true,
+  "preview_toggle": true,
+  "music_toggle": true,
+  "tape_loader": "fresh-ROM fast load successful"
+}

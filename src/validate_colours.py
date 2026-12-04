@@ -1,7 +1,7 @@
 """Check all native 8x8 piece pixels and attributes through draw/erase/preview/clear."""
 from pathlib import Path
 import json
-from emulator import setup,run,MemoryView,screen
+from emulator import setup_ready as setup,run,MemoryView,screen
 from skoolkit.simutils import PC,SP
 ROOT=Path(__file__).resolve().parents[1];S=json.loads((ROOT/'symbols.json').read_text());forms=json.loads((ROOT/'assets/shapes.json').read_text())
 s,t=setup(str(ROOT/'dist/Tetris_GB.z80'));run(s,t,100);run(s,t,4,['EN']);run(s,t,30);mem=MemoryView(s.memory)
@@ -22,10 +22,7 @@ for piece in range(7):
    assert bytes(mem[a+i*256] for i in range(8))==bytes([255,129,129,129,129,129,129,255])
   call('erase_piece')
   assert all(mem[22528+y*32+x]==56 for y in range(3,21) for x in range(8,18)),(piece,rot)
-for piece in range(7):
- mem[S['next']]=piece;mem[S['hidden']]=0;call('render_preview')
- for dx,dy,tile in forms[piece*4]:assert mem[22528+(15+dy)*32+21+dx]==attrs[tile]
- mem[S['hidden']]=1;call('render_preview');assert all(mem[22528+y*32+x]==56 for y in range(16,20) for x in range(21,25))
+# Preview pixel/attribute containment is covered by validate_preview.py and validate_settings.py.
 mem[S['board']:S['board']+180]=[0]*140+[0x82]*40;mem[S['board']+103]=0x81;call('clear_lines');assert mem[22528+17*32+11]==72
 assert mem[S['board']+143]==0x81
 # Original side ornaments are dark, not invented checkerboard or empty white.

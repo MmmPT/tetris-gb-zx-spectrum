@@ -43,8 +43,11 @@ kempston_up:
  BIT 3,C
  JR Z,@kempston_done
  LD A,(@mode)
+ CP 10
+ JR Z,@kempston_up_menu
  CP 6
  JR NZ,@kempston_done
+kempston_up_menu:
  SET 4,D
 kempston_done:
  POP BC
@@ -70,12 +73,16 @@ menu_kempston:
  LD A,1
  CALL @request_sfx
 kempston_indicator:
- LD B,20
- LD C,24
+ LD HL,@setting_off
  LD A,($703D)
  OR A
- LD A,47
  JR Z,@kempston_draw_indicator
- LD A,19
+ LD HL,@setting_on
 kempston_draw_indicator:
- JP @draw_tile
+ LD B,10
+ LD C,13
+ JP @print_text
+setting_on:
+ DB 24,23,47,254
+setting_off:
+ DB 24,15,15,254

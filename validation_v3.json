@@ -1,0 +1,23 @@
+{
+  "menu_music_heart_records": true,
+  "all_12_effects_with_music_off": true,
+  "effect_priority_and_release": true,
+  "b_scoreboard_and_named_records": true,
+  "all_14_music_programs": true,
+  "rocket_dancers_and_buran_endings": true,
+  "automatic_demo_and_cancel": true,
+  "top_rows_and_9999_line_cap": true,
+  "ranked_records_separated_by_difficulty_and_reset": true,
+  "fractional_gravity_all_21_levels": true,
+  "two_blocked_spawn_locks_top_out": true,
+  "rendered_b_subtotals_match_original_formula": true,
+  "full_b_game_keyboard_only": {
+    "frames": 5185,
+    "line_clear_counts": [
+      19,
+      3,
+      0,
+      0
+    ]
+  }
+}

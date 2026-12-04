@@ -12,8 +12,8 @@ startButton.addEventListener('click',()=>{
  if(typeof JSSpeccy!=='function'){statusLine.textContent='The emulator could not load. Please download the TAP or try refreshing the page.';return;}
  startButton.disabled=true;startButton.textContent='Loading the Spectrum…';statusLine.textContent='Starting Spectrum 128K emulation…';
  try{
-  emulator=JSSpeccy(host,{machine:128,zoom:2,autoStart:true,openUrl:'dist/Tetris_GB.z80',sandbox:true,keyboardEventRoot:host});
-  emulator.onReady(()=>{ready=true;document.getElementById('start-screen').hidden=true;fullscreenButton.disabled=false;statusLine.textContent='Ready. Press Enter to start. Q rotates · A drops · O/P move · M toggles music.';keyboardTarget().focus({preventScroll:true});});
+  emulator=JSSpeccy(host,{machine:128,zoom:2,autoStart:true,openUrl:'dist/Tetris_GB_v2.z80',sandbox:true,keyboardEventRoot:host});
+  emulator.onReady(()=>{ready=true;document.getElementById('start-screen').hidden=true;fullscreenButton.disabled=false;statusLine.textContent='Version 2 ready. Press any key to open the menu, then Enter to start. H pauses · Y returns to the menu · D redefines keys · V changes the appearance.';keyboardTarget().focus({preventScroll:true});});
   setTimeout(()=>{if(!ready)statusLine.textContent='Still loading. If your browser blocks WebAssembly, download the TAP to play in a Spectrum emulator.';},15000);
  }catch(error){statusLine.textContent='Browser play could not start. You can still watch the video or download the game.';startButton.disabled=false;startButton.textContent='Try again';if(emulator)emulator.exit();emulator=null;}
 });

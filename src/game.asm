@@ -28,9 +28,15 @@ entry:
  LD ($703D),A
  LD HL,12345
  LD (@rng),HL
+ CALL @settings_init
  CALL @init_records
  CALL @ay_init
+ XOR A
+ LD (@music_on),A
  EI
+ CALL @wait_loading_key
+ LD A,1
+ LD (@music_on),A
  CALL @show_menu
 main:
  CALL @wait_frame
@@ -52,6 +58,10 @@ main:
  JP Z,@records_input
  CP 8
  JP Z,@ending_input
+ CP 9
+ JP Z,@bind_input
+ CP 10
+ JP Z,@look_input
  CP 3
  JP NC,@end_input
  LD A,(@edge)
@@ -80,22 +90,23 @@ show_menu:
  RET
 menu_values:
  LD A,(@startlevel)
- LD B,17
- LD C,21
+ LD B,6
+ LD C,16
  CALL @draw_tile
  LD A,(@gametype)
- OR A
- LD A,10
- JR Z,@menu_letter
- LD A,11
-menu_letter:
- LD B,17
- LD C,7
+ ADD A,10
+ LD B,5
+ LD C,15
  CALL @draw_tile
  LD A,(@height)
- LD B,19
- LD C,25
+ LD B,7
+ LD C,16
  CALL @draw_tile
+ LD A,($7100)
+ CALL @appearance_name
+ LD B,15
+ LD C,6
+ CALL @print_text
  RET
 menu_input:
  CALL @menu_extra
@@ -247,9 +258,10 @@ normal_seed:
  OR A
  LD HL,@game_a_screen
  JR Z,@new_screen
- LD HL,@game_b_screen
+ LD HL,@game_a_screen
 new_screen:
  CALL @load_screen
+ CALL @apply_appearance
  LD A,(@gametype)
  OR A
  CALL NZ,@garbage
@@ -1026,96 +1038,9 @@ board_color:
  DJNZ @board_row
  RET
 render_preview:
- LD B,4
- LD D,16
-preview_clear_row:
- PUSH BC
- LD C,21
- LD B,4
-preview_clear_col:
- PUSH BC
- LD B,D
- LD A,$2F
- CALL @draw_game_tile
- POP BC
- INC C
- DJNZ @preview_clear_col
- INC D
- POP BC
- DJNZ @preview_clear_row
- LD A,(@hidden)
- OR A
- RET NZ
- LD A,(@piece)
- PUSH AF
- LD A,(@next)
- LD (@piece),A
- XOR A
- LD (@cr),A
- CALL @shape_pointer
- POP AF
- LD (@piece),A
- LD B,4
-preview_cell:
- PUSH BC
- LD A,(HL)
- INC HL
- ADD A,21
- LD C,A
- LD A,(HL)
- INC HL
- ADD A,15
- LD B,A
- LD A,(HL)
- INC HL
- PUSH HL
- CALL @draw_game_tile
- POP HL
- POP BC
- DJNZ @preview_cell
- RET
+ JP @render_preview_refined
 hud:
- LD A,(@gametype)
- OR A
- JR NZ,@hud_b
- LD A,(@score+2)
- LD B,6
- LD C,19
- CALL @draw_bcd
- LD A,(@score+1)
- LD C,21
- CALL @draw_bcd
- LD A,(@score)
- LD C,23
- CALL @draw_bcd
- LD A,(@level)
- LD B,10
- LD C,22
- CALL @draw_decimal
- LD A,(@lines_bcd+1)
- LD B,13
- LD C,20
- CALL @draw_bcd
- LD A,(@lines_bcd)
- LD C,22
- JP @draw_bcd
-hud_b:
- LD A,(@level)
- LD B,5
- LD C,22
- CALL @draw_decimal
- LD A,(@height)
- LD B,8
- LD C,22
- CALL @draw_tile
- LD A,(@remaining)
- LD B,13
- LD C,22
- CALL @draw_decimal
- LD A,(@mode)
- CP 4
- JP Z,@success
- RET
+ JP @hud_refined
 draw_bcd:
  PUSH AF
  RRCA
@@ -1249,7 +1174,29 @@ unpack_repeat:
  JR @unpack_next
 draw_tile:
  PUSH AF
+ LD A,(@mode)
+ OR A
+ JR Z,@draw_tile_menu_attr
+ CP 9
+ JR NC,@draw_tile_menu_attr
+ LD A,B
+ CP 3
+ JR C,@draw_tile_default_attr
+ CP 21
+ JR NC,@draw_tile_default_attr
+ LD A,C
+ CP 8
+ JR C,@draw_tile_default_attr
+ CP 18
+ JR NC,@draw_tile_default_attr
+ CALL @mono_game_attribute
+ JR @draw_tile_attr_set
+draw_tile_default_attr:
  LD A,56
+ JR @draw_tile_attr_set
+draw_tile_menu_attr:
+ LD A,7
+draw_tile_attr_set:
  CALL @set_cell_attribute
  POP AF
  JP @draw_tile_bitmap
@@ -1271,6 +1218,18 @@ draw_game_tile:
 tile_plain:
  LD A,56
 tile_attribute_ready:
+ PUSH AF
+ LD A,($7100)
+ OR A
+ JR Z,@tile_colour_ready
+ CP 8
+ JR NC,@tile_colour_ready
+ POP AF
+ LD A,($7101)
+ JR @tile_look_ready
+tile_colour_ready:
+ POP AF
+tile_look_ready:
  CALL @set_cell_attribute
  POP DE
  POP HL
@@ -1346,28 +1305,7 @@ draw_tile_loop:
 
 read_keys:
  LD D,0
- LD A,$DF
- IN A,($FE)
- BIT 1,A
- JR NZ,@no_left
- SET 0,D
-no_left:
- BIT 0,A
- JR NZ,@no_right
- SET 1,D
-no_right:
- LD A,$FD
- IN A,($FE)
- BIT 0,A
- JR NZ,@no_down
- SET 2,D
-no_down:
- LD A,$FB
- IN A,($FE)
- BIT 0,A
- JR NZ,@no_q
- SET 4,D
-no_q:
+ CALL @read_bound_keys
  LD A,$7F
  IN A,($FE)
  BIT 2,A
@@ -1378,6 +1316,18 @@ no_m:
  JR NZ,@no_n
  SET 6,D
 no_n:
+ LD A,(@mode)
+ CP 1
+ JR Z,@read_pause_h
+ CP 2
+ JR NZ,@read_enter_key
+read_pause_h:
+ LD A,$BF
+ IN A,($FE)
+ BIT 4,A
+ JR NZ,@read_enter_key
+ SET 5,D
+read_enter_key:
  LD A,$BF
  IN A,($FE)
  BIT 0,A
@@ -1431,6 +1381,8 @@ random_accept:
  LD A,D
  RET
 
+INCLUDE settings.asm
+INCLUDE appearance.asm
 INCLUDE clear_animation.asm
 INCLUDE kempston.asm
 INCLUDE ui.asm
@@ -1461,5 +1413,4 @@ menu_screen:
  INCBIN menu.rle
 game_a_screen:
  INCBIN game_a.rle
-game_b_screen:
- INCBIN game_b.rle
+
